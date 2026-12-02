@@ -191,13 +191,16 @@
     const showMissing = () => { msg.hidden = false; box.classList.remove('playing', 'paused'); };
     $$('source', video).pop().addEventListener('error', showMissing); // fires only once every format has failed
     video.addEventListener('error', showMissing);
+    // Boxes sharing a data-video-group (the Current Site laptop + phone) play and pause together
+    const group = box.dataset.videoGroup;
+    const members = group ? $$(`[data-video-group="${group}"] video`) : [video];
     const toggle = () => {
       if (!msg.hidden) return;
-      if (video.paused) {
-        // pause any other recording that's playing
-        $$('[data-video] video').forEach(v => { if (v !== video) v.pause(); });
-        video.play().catch(showMissing);
-      } else video.pause();
+      if (members.some(v => !v.paused)) { members.forEach(v => v.pause()); return; }
+      // pause any other recording that's playing elsewhere on the page
+      $$('[data-video] video').forEach(v => { if (!members.includes(v)) v.pause(); });
+      // only a missing/unsupported file shows the "not found" note (a quick pause also rejects play())
+      members.forEach(v => v.play().catch(e => { if (e.name === 'NotSupportedError') v.dispatchEvent(new Event('error')); }));
     };
     box.addEventListener('click', toggle);
     video.addEventListener('play', () => box.classList.add('playing'));

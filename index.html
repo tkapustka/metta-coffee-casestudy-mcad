@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oooh+Baby&display=swap">
-  <link rel="stylesheet" href="styles.css?v=17">
+  <link rel="stylesheet" href="styles.css?v=18">
 </head>
 <body>
 
@@ -97,7 +97,7 @@
       <div class="devices devices--current">
         <div class="devices__desktop reveal rise">
           <img src="assets/current-desktop.png" alt="" loading="lazy">
-          <div class="screen-video screen-video--desktop" data-video>
+          <div class="screen-video screen-video--desktop" data-video data-video-group="current-site">
             <video preload="none" muted playsinline poster="assets/current-desktop-poster.jpg">
               <source src="assets/current-site-desktop.mp4" type="video/mp4">
               <source src="assets/current-site-desktop.mov">
@@ -110,7 +110,7 @@
         </div>
         <div class="devices__mobile reveal rise" style="--i:2">
           <img src="assets/current-mobile.png" alt="" loading="lazy">
-          <div class="screen-video screen-video--mobile" data-video>
+          <div class="screen-video screen-video--mobile" data-video data-video-group="current-site">
             <video preload="none" muted playsinline poster="assets/current-mobile-poster.jpg">
               <source src="assets/current-site-mobile.mp4" type="video/mp4">
               <source src="assets/current-site-mobile.mov">
@@ -472,6 +472,6 @@
 
 <div class="keys" aria-hidden="true"><kbd>←</kbd><kbd>→</kbd> sections</div>
 
-<script src="main.js?v=5"></script>
+<script src="main.js?v=6"></script>
 </body>
 </html>

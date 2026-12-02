@@ -225,8 +225,10 @@ a { color: inherit; }
 .quote { position: relative; margin: clamp(28px, 3vw, 48px) 0 0; padding: 0; }
 .quote__marks { width: 68%; max-width: 560px; margin-left: 6%; opacity: 0; transform: scale(.9); transition: opacity 1s, transform 1.2s var(--ease); }
 .quote.in .quote__marks { opacity: 1; transform: none; }
+/* centered on the quote marks (which sit 6% in, 68% wide, max 560px), not on the whole column */
 .quote__text {
-  position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+  position: absolute; top: 0; bottom: 0; left: calc(6% + min(68%, 560px) / 2); width: max-content; transform: translateX(-50%);
+  display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
   font-family: var(--font-script); font-size: clamp(36px, 4.6vw, 64px); line-height: 1.15; color: #fff;
 }
 .quote__text span { clip-path: inset(-20% 100% -30% 0); transition: clip-path 1.8s cubic-bezier(.55,.1,.35,1); }
