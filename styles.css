@@ -600,6 +600,13 @@ a { color: inherit; }
 }
 .thanks__word .ch { display: inline-block; opacity: 0; transform: translateY(60%) rotate(8deg); transition: opacity .7s var(--ease), transform .9s var(--ease-back); transition-delay: calc(var(--n) * 55ms); }
 .thanks.in .thanks__word .ch { opacity: 1; transform: none; }
+/* "Questions?" subhead — fades up once the Thank You letters have landed */
+.thanks__sub {
+  margin-top: clamp(10px, 1.4vw, 20px); font-family: var(--font-display); font-weight: 500;
+  font-size: clamp(28px, 3.6vw, 54px); line-height: 1.2; color: var(--amber);
+  opacity: 0; transform: translateY(16px); transition: opacity .8s var(--ease), transform .8s var(--ease); transition-delay: .9s;
+}
+.thanks.in .thanks__sub { opacity: 1; transform: none; }
 .thanks__cup { position: relative; width: clamp(180px, 30vw, 420px); flex: none; }
 .thanks__cup img { width: 100%; transform: rotate(-200deg) scale(.6); opacity: 0; transition: transform 1.8s var(--ease), opacity 1s; }
 .thanks.in .thanks__cup img { transform: none; opacity: 1; }
